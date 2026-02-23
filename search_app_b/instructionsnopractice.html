@@ -1,0 +1,192 @@
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                Tasks
+            </h4>
+            <br>
+            <p>
+                This section consists of three tasks: A, B, and C.
+                You will complete ten rounds of each task.
+                Every round is independent, but the task will be the same in each of the ten rounds.
+            </p>
+            <p>
+                Each task involves making multiple decisions,
+                and the types of decisions you need to make are similar.
+                The difference between the tasks is how many decisions you have to make per round:
+            </p>
+            <ul>
+                <li> Task A consists of <b>{{ participant.decision_turns_a }}</b> decision turns. </li>
+                <li> Task B consists of <b>{{ participant.decision_turns_b }}</b> decision turns. </li>
+                <li> Task C consists of <b>{{ participant.decision_turns_c }}</b> decision turns. </li>
+            </ul>
+            <p>
+                Since you will complete ten rounds per task,
+                in total you will make {{ participant.total_decisions_a }} decisions during Task A,
+                {{ participant.total_decisions_b }} decisions during Task B,
+                and {{ participant.total_decisions_c }} decisions during Task C.
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="1">>></button>
+    </p>
+</div>
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                Rounds
+            </h4>
+            <br>
+            <p>
+                At the start of each new round,
+                the computer will create a 4x4 grid of squares by randomly selecting a point value from 0 to 100
+                for each square.
+                Each value from 0 to 100 points is equally likely to be chosen by the computer,
+                and the values of the squares are independent of each other.
+                These point values will stay fixed for the entire round.
+                Below you can see what this looks like.
+            </p>
+            <p>
+                Your task is to choose which squares on the grid to click on. Once you click on any square,
+                you use one decision turn, and the point value of that square is added to your payoff for that round.
+                You can click on the same square across multiple decision turns.
+                The round ends once you have completed all of your decision turns.
+            </p>
+            <table id="ttt-board" style="visibility: visible;">
+                <tr>
+                    <td id="square0" data-square="0">{{ player.value_0 }}</td>
+                    <td id="square1" data-square="1">{{ player.value_1 }}</td>
+                    <td id="square2" data-square="2">{{ player.value_2 }}</td>
+                    <td id="square3" data-square="3">{{ player.value_3 }}</td>
+                </tr>
+                <tr>
+                    <td id="square4" data-square="4">{{ player.value_4 }}</td>
+                    <td id="square5" data-square="5">{{ player.value_5 }}</td>
+                    <td id="square6" data-square="6">{{ player.value_6 }}</td>
+                    <td id="square7" data-square="7">{{ player.value_7 }}</td>
+                </tr>
+                <tr>
+                    <td id="square8" data-square="8">{{ player.value_8 }}</td>
+                    <td id="square9" data-square="9">{{ player.value_9 }}</td>
+                    <td id="square10" data-square="10">{{ player.value_10 }}</td>
+                    <td id="square11" data-square="11">{{ player.value_11 }}</td>
+                </tr>
+                <tr>
+                    <td id="square12" data-square="12">{{ player.value_12 }}</td>
+                    <td id="square13" data-square="13">{{ player.value_13 }}</td>
+                    <td id="square14" data-square="14">{{ player.value_14 }}</td>
+                    <td id="square15" data-square="15">{{ player.value_15 }}</td>
+                </tr>
+            </table>
+            <br>
+            <p>
+                At the beginning of each round,
+                the computer will only display the point value of one square (the top left square).
+                Below you can see what this looks like.
+                To learn the point value of any other square,
+                you must click on it (use one decision turn).
+                Once a (previously blank) square has been chosen at least once,
+                its point value will be displayed on the square for the rest of the round.
+                Remember, you can click on the same square across multiple decision turns.
+            </p>
+            <table id="ttt-board" style="visibility: visible;">
+                <tr>
+                    <td id="square90" data-square="90">{{ player.value_0 }}</td>
+                    <td id="square91" data-square="91"></td>
+                    <td id="square92" data-square="92"></td>
+                    <td id="square93" data-square="93"></td>
+                </tr>
+                <tr>
+                    <td id="square94" data-square="94"></td>
+                    <td id="square95" data-square="95"></td>
+                    <td id="square96" data-square="96"></td>
+                    <td id="square97" data-square="97"></td>
+                </tr>
+                <tr>
+                    <td id="square98" data-square="98"></td>
+                    <td id="square99" data-square="99"></td>
+                    <td id="square910" data-square="910"></td>
+                    <td id="square911" data-square="911"></td>
+                </tr>
+                <tr>
+                    <td id="square912" data-square="912"></td>
+                    <td id="square913" data-square="913"></td>
+                    <td id="square914" data-square="914"></td>
+                    <td id="square915" data-square="915"></td>
+                </tr>
+            </table>
+            <br>
+            <h4>
+                Summary
+            </h4>
+            <p>
+                If you click on a square whose point value is displayed on the square,
+                you will use one decision turn and that certain point value will
+                be added to your payoff for that round.
+            </p>
+            <p>
+                If you click on a square whose point value is hidden, you will use one decision turn,
+                you will learn that square's point value,
+                and that value will be added to your payoff for that round.
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="-1"><<</button>
+        <button type="button" class="btn-tab" data-offset="1">>></button>
+    </p>
+</div>
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                Payment
+            </h4>
+            <br>
+            <p>
+                At the end of the study,
+                the computer will randomly choose three rounds from the 30 rounds of this section,
+                one from each task, to count for payment.
+                All rounds have the same probability of being chosen.
+            </p>
+            <p>
+                At the end of the study,
+                the three selected rounds and the amount of points that you earned in those rounds
+                will be shown on the screen.
+                Those points will be added together to determined your total earnings from Section 1 of the study.
+                100 points are worth 1 dollar.
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="-1"><<</button>
+    </p>
+</div>
+
+
+<script>
+
+    let activeTab = 0;
+
+    function showCurrentTabOnly() {
+        let tabIndex = 0;
+        for (let tab of document.getElementsByClassName('tab')) {
+            tab.style.display = tabIndex === activeTab ? 'block' : 'none';
+            tabIndex++;
+        }
+    }
+
+    showCurrentTabOnly();
+    for (let btn of document.getElementsByClassName('btn-tab')) {
+        btn.onclick = function () {
+            activeTab += parseInt(btn.dataset.offset);
+            showCurrentTabOnly();
+        }
+    }
+
+</script>

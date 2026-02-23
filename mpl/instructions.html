@@ -1,0 +1,116 @@
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                Question Type
+            </h4>
+            <br>
+            <p>
+                You will see a table with 19 rows, each row corresponding to one question.
+                In each row,
+                the option on the left will be the lottery and the option on the right will be a fixed amount of points.
+                The lottery is always the same, while the fixed amount of points changes - getting better and better
+                as you go down the table.
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="1">>></button>
+    </p>
+</div>
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                How to Answer
+            </h4>
+            <br>
+            <p>
+                To answer these questions <b>accurately</b> we suggest you:
+            <ol>
+                <li> Start by looking at the <b>top row</b>, and think carefully about each row in turn. </li>
+                <li> For each row where you <b>prefer the option on the left</b> over the option on the right,
+                check the box on the left hand side.</li>
+                <li> When you find the <b>first row where you prefer the option on the right</b>,
+                    check the box on the right. </li>
+                <li> Remember that the option on the right is always better as you go down the list.
+                This means that after you choose one option on the right,
+                you should choose the option on the right for all rows below.
+                Your answers should therefore "cross over" from left to right <b>only once</b>.</li>
+            </ol>
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="-1"><<</button>
+        <button type="button" class="btn-tab" data-offset="1">>></button>
+    </p>
+</div>
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                Payment
+            </h4>
+            <br>
+            <p>
+                At the end of the study,
+                <b>one row</b> will be selected randomly,
+                and you will be paid according to the choice <b>you made in that row</b>.
+            </p>
+            <p>
+                <b>For example</b>, suppose the row selected for payment asked you to choose between
+                <l>
+                    <li>a lottery that gave a 50% chance of 1,000 points and a 50% chance of 0 points, and</li>
+                    <li>a fixed amount of 100 points</li>
+                </l>
+            </p>
+            <p>
+                <b>If you chose the lottery</b>, then it would be run,
+                and you would get either 0 or 100 points, each with 50% probability.
+                <b>If you chose the 100 points</b>,
+                then you would get 100 points.
+            </p>
+            <p>
+                At the end of the study, the selected row, your choice,
+                the lottery result (if applicable), and the amount of points that you earned
+                will be shown on the screen.
+                100 points are worth 1 dollar.
+            </p>
+            <p>
+                When you are ready, you may begin the Section 2 questions.
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="-1"><<</button>
+        <button class="btn btn-primary">Begin Section 2</button>
+    </p>
+
+</div>
+
+
+<script>
+
+    let activeTab = 0;
+
+    function showCurrentTabOnly() {
+        let tabIndex = 0;
+        for (let tab of document.getElementsByClassName('tab')) {
+            tab.style.display = tabIndex === activeTab ? 'block' : 'none';
+            tabIndex++;
+        }
+    }
+
+    showCurrentTabOnly();
+    for (let btn of document.getElementsByClassName('btn-tab')) {
+        btn.onclick = function () {
+            activeTab += parseInt(btn.dataset.offset);
+            showCurrentTabOnly();
+        }
+    }
+
+</script>

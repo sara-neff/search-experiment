@@ -1,0 +1,81 @@
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                Task
+            </h4>
+            <br>
+            <p>
+                This section consists of only one task. You will complete 10 rounds of the task.
+            </p>
+            <p>
+                Like the previous tasks, this task involves a 4x4 grid of squares in which the value of one square
+                is displayed and the rest are hidden.
+                As before, the values of the hidden squares are equally likely to be any number between 0 and 100,
+                and the computer will randomly generate a new grid each round.
+            </p>
+            <p>
+                Unlike the previous tasks, each round of this task consists of only one turn.
+                So each round, you will make only one decision: whether to choose the square whose value is displayed,
+                or a square whose value is hidden.
+                The value of the square that you click on will determine your payoff for that round.
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="1">>></button>
+    </p>
+</div>
+<div class="tab">
+    <div class="card">
+        <div class="card-body">
+            <h4>
+                Payment
+            </h4>
+            <p>
+                At the end of the study,
+                the computer will randomly choose one round from the 10 rounds of this section to count for payment.
+                All rounds have the same probability of being chosen.
+            </p>
+            <p>
+                At the end of the study,
+                the selected round and the amount of points that you earned in that round will be shown on the screen.
+                These points will determine your total earnings from Section 2 of the study.
+                100 points are worth 1 dollar.
+            </p>
+            <p>
+                When you are ready, you may begin the Section 2 task.
+            </p>
+        </div>
+    </div>
+    <br>
+    <p>
+        <button type="button" class="btn-tab" data-offset="-1"><<</button>
+        <button class="btn btn-primary">Begin Section 2</button>
+    </p>
+
+</div>
+
+
+<script>
+
+    let activeTab = 0;
+
+    function showCurrentTabOnly() {
+        let tabIndex = 0;
+        for (let tab of document.getElementsByClassName('tab')) {
+            tab.style.display = tabIndex === activeTab ? 'block' : 'none';
+            tabIndex++;
+        }
+    }
+
+    showCurrentTabOnly();
+    for (let btn of document.getElementsByClassName('btn-tab')) {
+        btn.onclick = function () {
+            activeTab += parseInt(btn.dataset.offset);
+            showCurrentTabOnly();
+        }
+    }
+
+</script>

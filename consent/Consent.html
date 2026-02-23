@@ -1,0 +1,35 @@
+{{ block title }}
+    Study Consent Form
+{{ endblock }}
+
+{{ block content }}
+
+<div class="card">
+  <div class="card-body">
+      This is a research study and participation is optional. The purpose of this study is to understand
+      individual decision making. The study will take approximately 30 minutes. If you agree to be in this
+      study, you will be asked to complete three sections, including carefully reading the instructions
+      for each section. In the first two sections, you will be presented with a grid of squares, and
+      the decisions you make are which squares to click on. You will be compensated for one of the rounds
+      from each section part, where the round is chosen at random, and your compensation will depend on the
+      sum of the values of the squares that you click on. In the last section you will answer three questions,
+      and you will be compensated for each correct answer. More details about the compensation will be
+      provided in the instructions of the study. The researcher conducting this study is PhD student
+      Sara Neff. If you have questions about the research, you can contact Sara Neff at
+      sara_neff@berkeley.edu. The CPHS protocol ID number is 2022-06-15403. De-identified participant
+      data will be kept indefinitely for future research.
+
+      <br>
+      <br>
+      <br>
+      <p>
+          Click 'Yes' if you have read the above, accept the terms, and wish to participate in the experiment.
+          Otherwise, click 'No'.
+      </p>
+      {{ form.consent }}
+  </div>
+</div>
+<br>
+<button class="btn btn-primary">>></button>
+
+{{ endblock }}

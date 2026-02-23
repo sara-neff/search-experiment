@@ -1,0 +1,15 @@
+{% extends "global/Page.html" %}
+{% block content %}
+
+<p>
+You are being redirected back to Sona to receive credit.
+If you are not redirected automatically, please click the link below.
+</p>
+
+<p>
+<a href="{{ link }}">Return to Sona and receive credit</a>
+</p>
+
+<meta http-equiv="refresh" content="2; url={{ link }}">
+
+{% endblock %}

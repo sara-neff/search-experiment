@@ -1,0 +1,33 @@
+{{ block title }}
+    Section 3 of 3
+{{ endblock }}
+
+{{ block content }}
+
+<div class="card">
+  <div class="card-body">
+      <p>
+          In this section we ask you three simple arithmetic questions.
+      </p>
+      <br>
+      <br>
+      <h6>
+          Question 1
+      </h6>
+      {{ formfield 'crt_Q1'}}
+      <br>
+      <h6>
+          Question 2
+      </h6>
+      {{ formfield 'crt_Q2'}}
+      <br>
+      <h6>
+          Question 3
+      </h6>
+      {{ formfield 'crt_Q3'}}
+  </div>
+</div>
+<br>
+<button class="btn btn-primary">>></button>
+
+{{ endblock }}

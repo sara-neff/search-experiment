@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+.env/
+
+# PyCharm
+.idea/
+
+# oTree
+db.sqlite3
+_otree_cache/

@@ -1,0 +1,30 @@
+{{ block title }}
+    Section 1 of 3
+{{ endblock }}
+
+{{ block content }}
+
+<style>
+
+    .tab {
+        display: none;
+    }
+
+    #ttt-board td {
+        width: 4em;
+        height: 4em;
+        text-align: center;
+        font-size: large;
+        border: 1px solid black;
+    }
+
+    #ttt-board {
+        width: auto;
+        text-align: center;
+    }
+
+</style>
+
+{{ include C.INSTRUCTIONS_TEMPLATE }}
+
+{{ endblock }}
